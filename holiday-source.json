@@ -1,0 +1,9 @@
+{
+  "source": "https://github.com/ruyut/TaiwanCalendar",
+  "sourceRevision": "73d814e768c94f2426af0787c96658d69068c3ff",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "firstYear": 2017,
+  "lastYear": 2027,
+  "holidayCount": 194,
+  "checkedMonth": "2026-12"
+}

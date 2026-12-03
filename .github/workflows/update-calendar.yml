@@ -1,0 +1,55 @@
+name: Sync Taiwan holidays and publish
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '17 1 * * 1'
+  workflow_dispatch:
+
+concurrency:
+  group: calendar-pages
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check all TaiwanCalendar years
+        run: |
+          git clone --depth 1 https://github.com/ruyut/TaiwanCalendar.git "$RUNNER_TEMP/taiwan-calendar"
+          node scripts/update-holidays.mjs "$RUNNER_TEMP/taiwan-calendar"
+      - name: Save updated calendar and source record
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add solar_terms.ics holiday-source.json
+          if ! git diff --cached --quiet; then
+            git commit -m 'Sync TaiwanCalendar holiday data'
+            git push origin HEAD:main
+          fi
+      - name: Prepare public files
+        run: |
+          mkdir public
+          cp index.html solar_terms.ics holiday-source.json LICENSE public/
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: public
+      - uses: actions/deploy-pages@v4
+        id: deployment
