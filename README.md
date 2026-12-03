@@ -6,7 +6,7 @@
 
 2036 年起的節氣以標題顯示交節時間。
 
-可在電腦版 Google 日曆選「其他日曆 → ＋ → 加入日曆網址」，貼上 `https://<帳號>.github.io/tw-jieqi-calendar/solar_terms.ics`。
+可在電腦版 Google 日曆選「其他日曆 → ＋ → 加入日曆網址」，貼上 `https://gogoafrica.github.io/tw-jieqi-calendar/solar_terms.ics`。
 
 
 ## 來源
