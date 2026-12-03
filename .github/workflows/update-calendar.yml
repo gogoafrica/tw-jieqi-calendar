@@ -24,12 +24,13 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
         with:
           ref: main
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
-          node-version: 22
+          node-version: 24
+          package-manager-cache: false
       - name: Check all TaiwanCalendar years
         run: |
           git clone --depth 1 https://github.com/ruyut/TaiwanCalendar.git "$RUNNER_TEMP/taiwan-calendar"
@@ -47,9 +48,9 @@ jobs:
         run: |
           mkdir public
           cp index.html solar_terms.ics holiday-source.json LICENSE public/
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v4
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: public
-      - uses: actions/deploy-pages@v4
+      - uses: actions/deploy-pages@v5
         id: deployment
