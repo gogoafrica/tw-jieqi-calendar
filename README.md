@@ -4,15 +4,10 @@
 
 台灣假日涵蓋 TaiwanCalendar 已公布的年份，包含國定假日、補假及調整放假。一般週末與補班日不列入。最新範圍與資料版本見 [假日來源紀錄](holiday-source.json)。
 
-2036 年起的節氣以標題顯示交節時間，讓加入假日後的訂閱檔維持在 1 MB 以下。
+2036 年起的節氣以標題顯示交節時間。
 
-發布後，可在電腦版 Google 日曆選「其他日曆 → ＋ → 加入日曆網址」，貼上 `https://<帳號>.github.io/tw-jieqi-calendar/solar_terms.ics`。
+可在電腦版 Google 日曆選「其他日曆 → ＋ → 加入日曆網址」，貼上 `https://<帳號>.github.io/tw-jieqi-calendar/solar_terms.ics`。
 
-## 發布與更新
-
-GitHub Actions 每週一台灣時間 09:17 重新檢查 TaiwanCalendar 的所有年份，將更正與新年度匯入同一個訂閱檔。若要提前重新整理，可在 Actions 執行 **Sync Taiwan holidays and publish**。
-
-若需重新產生節氣資料，將新版 `solar_terms.ics` 提交到同一路徑。發布流程會重新加入假日。
 
 ## 來源
 
